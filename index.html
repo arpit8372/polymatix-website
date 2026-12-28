@@ -63,6 +63,30 @@ h2{font-size:clamp(38px,4vw,58px);line-height:1.05;letter-spacing:-.05em;margin:
 .note{color:var(--muted);font-size:14px;margin-top:36px}
 .card .card-cta{display:inline-block;margin-top:10px;font-weight:700;font-size:14.5px;color:var(--brand-d)}
 .card:hover .card-cta{text-decoration:underline}
+.card .card-count{display:block;margin-top:5px;color:var(--muted);font-size:13.5px;font-weight:600}
+.card.sel .ph{outline:3px solid var(--brand-teal);outline-offset:2px}
+/* sub-category panel */
+.subpanel{grid-column:1/-1;margin-top:6px;border:1px solid var(--line);border-top:4px solid var(--brand-teal);border-radius:16px;background:var(--wash);padding:clamp(24px,3vw,40px);scroll-margin-top:calc(var(--header) + 16px)}
+.subpanel[hidden]{display:none}
+.subpanel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:8px}
+.subpanel-head h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;margin:0 0 8px;color:#141516}
+.subpanel-head p{color:var(--muted);font-size:16.5px;line-height:1.6;margin:0;max-width:720px}
+.subpanel-actions{display:flex;gap:10px;flex-wrap:wrap}
+.subpanel-actions .btn{padding:12px 20px;min-height:48px}
+.sub-close{background:#fff;border:1px solid #cbccce;border-radius:8px;width:48px;height:48px;font-size:24px;line-height:1;cursor:pointer;color:var(--ink)}
+.sub-close:hover{border-color:#101010}
+.sub-group{margin-top:30px}
+.sub-group>h4{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-d);margin:0 0 14px}
+.sub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sub-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;text-align:left;font-family:inherit;cursor:pointer;color:inherit;display:flex;flex-direction:column;gap:6px;min-height:52px;transition:border-color .2s,box-shadow .2s}
+.sub-item:hover{border-color:var(--brand-teal);box-shadow:0 10px 24px rgba(6,90,135,.10)}
+.sub-item strong{font-size:17px;letter-spacing:-.02em;line-height:1.3}
+.sub-item span{color:var(--muted);font-size:14.5px;line-height:1.5}
+.sub-item b{color:var(--brand-d);font-size:14px;margin-top:auto;padding-top:6px}
+.sub-note{color:var(--muted);font-size:14.5px;margin:28px 0 0}
+.sub-note a{color:var(--brand-d);font-weight:700;text-decoration:underline}
+@media(max-width:1000px){.sub-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.sub-grid{grid-template-columns:1fr}.subpanel{padding:22px 18px}.subpanel-actions{width:100%}.subpanel-actions .btn{flex:1}}
 /* applications / end products */
 .apps{background:#101010;color:#fff}
 .apps h2{color:#fff}
@@ -230,7 +254,8 @@ form.enquiry{padding:20px 18px}
       <a class="view-all" href="#contact">Request price for any product <b>→</b></a>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="note">Tap any product to request its latest price — the enquiry form opens with that product already selected, ready to send on WhatsApp or email.</p>
+    <div class="subpanel" id="subPanel" aria-live="polite"></div>
+    <p class="note">Tap any product image to see all its sub-categories and grades. Tap a sub-category to request its latest price — the enquiry form opens with that exact grade already selected, ready to send on WhatsApp or email.</p>
   </div>
 </section>
 
@@ -590,27 +615,180 @@ var PRODUCTS=[
  desc:"ABS, polystyrene, polycarbonate and nylon grades for appliance parts, automotive components and durable goods.",
  tags:["ABS","Polystyrene","Polycarbonate","Nylon 6 / 66"]}
 ];
-var grid=document.getElementById('grid'),sel=document.getElementById('fProduct');
+/* All sub-categories / grades traded under each product */
+var SUBS={
+"PP Virgin Granules":[
+ {g:"Injection moulding grades",items:[
+  ["PP Homopolymer — Injection Moulding","Houseware, buckets, caps & closures, containers and toys"],
+  ["PP Random Copolymer — Injection Moulding","Transparent houseware, food containers and clear moulded parts"],
+  ["PP Impact / Block Copolymer — Injection Moulding","Crates, luggage, dustbins, automotive parts and heavy-duty moulding"],
+  ["PP High-Flow Injection Grade","Thin-wall containers and fast-cycle moulding"]]},
+ {g:"Film & raffia grades",items:[
+  ["PP Raffia / Tape Grade","Woven sacks, FIBC bulk bags and PP fabric"],
+  ["PP BOPP Film Grade","Biaxially oriented packaging and lamination film"],
+  ["PP Cast Film (CPP) Grade","Cast polypropylene film for packaging and lamination"],
+  ["PP Extrusion Coating / Lamination Grade","Coating and lamination on paper, film and woven fabric"]]},
+ {g:"Extrusion, blow & thermoforming grades",items:[
+  ["PP Extrusion Grade","Sheet, profiles, strapping and extruded articles"],
+  ["PP Blow Moulding Grade","Bottles, jars and hollow containers"],
+  ["PP Thermoforming Grade","Cups, trays, lids and thermoformed sheet"],
+  ["PP-R Random Copolymer — Pipe Grade","Hot & cold water piping and plumbing fittings"]]},
+ {g:"Fibre, filled & special grades",items:[
+  ["PP Fibre / Nonwoven Spunbond Grade","Nonwoven fabric, hygiene products and fibres"],
+  ["Talc-Filled PP Compound","Stiffer automotive and appliance parts with better finish"],
+  ["Glass-Fibre Filled PP","High-strength engineering and automotive components"],
+  ["Flame-Retardant PP","Electrical, appliance and safety-critical parts"]]}
+],
+"HDPE Granules":[
+ {g:"Moulding grades",items:[
+  ["HDPE Injection Moulding Grade","Crates, caps, containers, houseware and pallets"],
+  ["HDPE Blow Moulding Grade","Bottles, jerry cans, drums and chemical containers"],
+  ["HDPE Rotational Moulding Grade","Water tanks and large hollow products"]]},
+ {g:"Extrusion & film grades",items:[
+  ["HDPE Pipe Grade (PE 80 / PE 100)","Water, gas and irrigation pressure pipes"],
+  ["HDPE Film Grade","Carry bags, liners and packaging film"],
+  ["HDPE Raffia / Monofilament Grade","Ropes, nets, woven fabric and monofilament"],
+  ["HDPE Wire & Cable Grade","Cable jacketing and insulation applications"]]}
+],
+"LDPE & LLDPE Granules":[
+ {g:"LDPE grades",items:[
+  ["LDPE Film Grade","Packaging film, shrink film and liners"],
+  ["LDPE Lamination / Coating Grade","Lamination pouches and extrusion coating"],
+  ["LDPE Injection / Blow Grade","Flexible moulded goods, bottles and caps"],
+  ["LDPE Cable Grade","Wire and cable insulation"]]},
+ {g:"LLDPE grades",items:[
+  ["LLDPE Film Grade","Stretch film, packaging film and heavy-duty liners"],
+  ["LLDPE Lamination Grade","Flexible packaging and lamination film"],
+  ["LLDPE Rotational Moulding Grade","Tanks and large moulded products"],
+  ["LLDPE Pipe / Drip Grade","Drip irrigation laterals and flexible pipes"]]}
+],
+"PVC Resin & Compounds":[
+ {g:"Rigid PVC",items:[
+  ["PVC Pipe Grade Resin","Water, drainage and conduit pipes with fittings"],
+  ["PVC Profile Grade","Window, door and building profiles"],
+  ["PVC Sheet / Film Grade","Rigid sheet, film and thermoformed articles"]]},
+ {g:"Flexible PVC compounds",items:[
+  ["PVC Cable Compound","Wire insulation and cable jacketing"],
+  ["PVC Footwear Compound","Soles, slippers and footwear components"],
+  ["PVC Hose / Flexible Compound","Hoses, tubing and flexible profiles"],
+  ["PVC Paste / Plastisol Grade","Coated fabric, flooring and moulded flexible goods"]]}
+],
+"PET Resin":[
+ {g:"PET grades",items:[
+  ["PET Bottle Grade","Water, beverage and food bottle preforms"],
+  ["PET Jar / Container Grade","Wide-mouth jars and rigid containers"],
+  ["PET Sheet / Thermoforming Grade","Sheet, trays and blister packaging"],
+  ["PET Film Grade","Packaging and industrial film"],
+  ["PET Strapping Grade","Box and pallet strapping"],
+  ["PET Fibre Grade","Polyester staple fibre and filament applications"]]}
+],
+"Colour Masterbatch":[
+ {g:"Colour masterbatch by carrier",items:[
+  ["PP Carrier Colour Masterbatch","Colour for PP moulding, raffia and film"],
+  ["PE Carrier Colour Masterbatch","Colour for HDPE, LDPE and LLDPE film and moulding"],
+  ["Universal Colour Masterbatch","One masterbatch across common polymers"],
+  ["Engineering Polymer Colour Masterbatch","Colour for ABS, PS, PC and nylon parts"]]},
+ {g:"Special shades",items:[
+  ["Custom Shade-Matched Masterbatch","Matched to your shade card or sample"],
+  ["Pearl / Metallic Masterbatch","Pearlescent and metallic-effect finishes"],
+  ["Fluorescent Masterbatch","Bright fluorescent colours for moulded goods"]]}
+],
+"Black & White Masterbatch":[
+ {g:"Black masterbatch",items:[
+  ["Black Masterbatch — Film & Raffia","High jetness for film, raffia and woven sacks"],
+  ["Black Masterbatch — Pipe","Black HDPE and PVC pipes with UV protection"],
+  ["Black Masterbatch — Injection Moulding","Crates, automotive and moulded parts"],
+  ["UV Black Masterbatch","Outdoor and long-life UV-resistant products"]]},
+ {g:"White masterbatch",items:[
+  ["White Masterbatch — Film","High opacity white film and lamination"],
+  ["White Masterbatch — Injection Moulding","Houseware, containers and caps"],
+  ["High-Loading White Masterbatch","Strong whiteness at low dosage"]]}
+],
+"Engineering Polymers":[
+ {g:"Engineering polymers we trade",items:[
+  ["ABS — Injection / Extrusion Grade","Appliance bodies, automotive trims and durable goods"],
+  ["GPPS — General Purpose Polystyrene","Transparent moulded goods and disposables"],
+  ["HIPS — High Impact Polystyrene","Refrigerator liners, trays and appliance parts"],
+  ["Polycarbonate (PC)","Tough, transparent and heat-resistant parts"],
+  ["Nylon 6","Gears, fasteners and engineering components"],
+  ["Nylon 66","High-strength automotive and electrical parts"]]}
+]
+};
+var grid=document.getElementById('grid'),sel=document.getElementById('fProduct'),subPanel=document.getElementById('subPanel');
+function subCount(p){var n=0;(SUBS[p.name]||[]).forEach(function(g){n+=g.items.length});return n}
+var openIndex=-1,cards=[];
 PRODUCTS.forEach(function(p,i){
   var b=document.createElement('button');b.className='card';b.type='button';
-  b.setAttribute('aria-label','Request price for '+p.name);
-  b.innerHTML='<div class="ph"><img loading="lazy" src="'+p.img+'" alt="'+p.alt+'"></div><h3>'+p.name+' <span aria-hidden="true">↗</span></h3><p>'+p.sub+'</p><span class="card-cta">Request price →</span>';
-  b.onclick=function(){selectProduct(i,true)};
-  grid.appendChild(b);
-  var o=document.createElement('option');o.value=p.name;o.textContent=p.name;sel.appendChild(o);
+  b.setAttribute('aria-label','View all sub-categories of '+p.name);
+  b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','subPanel');
+  b.innerHTML='<div class="ph"><img loading="lazy" src="'+p.img+'" alt="'+p.alt+'"></div><h3>'+p.name+' <span aria-hidden="true">↗</span></h3><p>'+p.sub+'</p><span class="card-count">'+subCount(p)+' sub-categories &amp; grades</span><span class="card-cta">View sub-categories ↓</span>';
+  b.onclick=function(){toggleSubs(i)};
+  grid.appendChild(b);cards.push(b);
+  var og=document.createElement('optgroup');og.label=p.name;
+  var o=document.createElement('option');o.value=p.name;o.textContent=p.name+' — all grades';og.appendChild(o);
+  (SUBS[p.name]||[]).forEach(function(g){g.items.forEach(function(it){
+    var so=document.createElement('option');so.value=it[0];so.textContent=it[0];og.appendChild(so);
+  })});
+  sel.appendChild(og);
 });
 ['EVA Granules'].forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)});
 var other=document.createElement('option');other.value='Other / not sure';other.textContent='Other / not sure';sel.appendChild(other);
 
-function selectProduct(i,scroll){
-  var p=PRODUCTS[i];
-  Array.prototype.forEach.call(grid.children,function(c,j){c.classList.toggle('sel',j===i)});
-  sel.value=p.name;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function renderSubs(i){
+  var p=PRODUCTS[i],groups=SUBS[p.name]||[];
+  var cols=window.innerWidth>1000?4:(window.innerWidth>420?2:1);
+  var rowEnd=Math.min(cards.length-1,Math.floor(i/cols)*cols+cols-1);
+  var ref=cards[rowEnd].nextSibling;
+  if(ref!==subPanel)grid.insertBefore(subPanel,ref);
+  var wa='https://wa.me/918279730355?text='+encodeURIComponent('Hello Polymatix, I want a quote for '+p.name+'. Please share grades and latest price.');
+  var html='<div class="subpanel-head"><div><h3>'+esc(p.name)+' — all sub-categories</h3><p>'+esc(p.desc)+' Tap any grade below to request its latest price.</p></div>'+
+    '<div class="subpanel-actions"><button type="button" class="btn btn-brand" id="subQuote">Request price ↗</button>'+
+    '<a class="btn btn-outline" href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a>'+
+    '<button type="button" class="sub-close" id="subClose" aria-label="Close sub-categories">×</button></div></div>';
+  groups.forEach(function(g){
+    html+='<div class="sub-group"><h4>'+esc(g.g)+'</h4><div class="sub-grid">';
+    g.items.forEach(function(it){
+      html+='<button type="button" class="sub-item" data-grade="'+esc(it[0])+'"><strong>'+esc(it[0])+'</strong><span>'+esc(it[1])+'</span><b>Request price →</b></button>';
+    });
+    html+='</div></div>';
+  });
+  html+='<p class="sub-note">Not sure of the grade or MFI? Tell us your end product and process in the <a href="#contact">enquiry form</a> — we will match the right grade before quoting.</p>';
+  subPanel.innerHTML=html;subPanel.hidden=false;
+  document.getElementById('subClose').onclick=function(){toggleSubs(i)};
+  document.getElementById('subQuote').onclick=function(){selectGrade(p.name)};
+  subPanel.querySelectorAll('.sub-item').forEach(function(el){
+    el.onclick=function(){selectGrade(el.getAttribute('data-grade'))};
+  });
+}
+function toggleSubs(i){
+  if(openIndex===i){
+    openIndex=-1;subPanel.hidden=true;subPanel.innerHTML='';
+    cards.forEach(function(c){c.classList.remove('sel');c.setAttribute('aria-expanded','false')});
+    return;
+  }
+  openIndex=i;
+  cards.forEach(function(c,j){
+    c.classList.toggle('sel',j===i);
+    c.setAttribute('aria-expanded',j===i?'true':'false');
+  });
+  renderSubs(i);
+  subPanel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function selectGrade(name){
+  sel.value=name;
   var m=document.getElementById('fMsg');
   if(!m.value||m.value.indexOf('I want the latest price for ')===0)
-    m.value='I want the latest price for '+p.name+'.';
-  if(scroll)document.getElementById('contact').scrollIntoView({behavior:'smooth',block:'start'});
+    m.value='I want the latest price for '+name+'.';
+  document.getElementById('contact').scrollIntoView({behavior:'smooth',block:'start'});
 }
+/* PP sub-categories open by default so all PP products are visible */
+openIndex=0;
+cards.forEach(function(c,j){
+  c.classList.toggle('sel',j===0);
+  c.setAttribute('aria-expanded',j===0?'true':'false');
+});
+renderSubs(0);
 /* accordion */
 document.querySelectorAll('.acc-item').forEach(function(item){
   item.querySelector('.acc-btn').onclick=function(){
