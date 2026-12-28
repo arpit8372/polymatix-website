@@ -50,46 +50,46 @@ section{padding:clamp(64px,7vw,110px) 0}
 h2{font-size:clamp(38px,4vw,58px);line-height:1.05;letter-spacing:-.05em;margin:0;color:#141516}
 .view-all{font-weight:700;font-size:15px;white-space:nowrap;padding:12px 0}
 .view-all b{color:var(--brand);font-size:19px;margin-left:8px}
-/* product photo cards first — click a photo to reveal that product's grades */
+/* product photo cards — click opens that product's own grades page */
 #grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 24px;align-items:start}
 .product-card{min-width:0}
-.product-card.open{grid-column:1/-1;display:grid;grid-template-columns:340px 1fr;gap:clamp(24px,3.5vw,52px);align-items:start;background:var(--wash);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.6vw,32px)}
 .product-main{cursor:pointer;background:none;border:0;text-align:left;font-family:inherit;padding:0;color:inherit;width:100%;display:block}
 .product-main .ph{display:block;background:var(--wash);border-radius:12px;overflow:hidden;aspect-ratio:1.28}
 .product-main .ph img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
 .product-main:hover .ph img{transform:scale(1.05)}
 .product-main .card-title{font-size:clamp(23px,2vw,29px);font-weight:700;letter-spacing:-.035em;margin:18px 0 5px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;line-height:1.15}
-.product-main .card-title span{font-weight:400;font-size:20px;transition:transform .2s,color .2s}
-.product-main:hover .card-title span{color:var(--brand)}
-.product-card.open .card-title span{transform:rotate(180deg)}
+.product-main .card-title span{font-weight:400;font-size:20px;color:var(--brand)}
 .product-main .card-sub{display:block;color:var(--muted);font-size:15px;line-height:1.55}
 .product-main .card-cta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;font-size:15px;color:#fff;background:var(--brand-grad);border-radius:8px;padding:12px 20px;min-height:48px}
-.product-subs{display:none;min-width:0}
-.product-card.open .product-subs{display:block}
-.subs-desc{color:var(--muted);font-size:15.5px;line-height:1.6;margin:2px 0 20px;max-width:720px}
 .note{color:var(--muted);font-size:14.5px;margin-top:28px}
-.sub-group{margin-top:26px}
-.sub-group:first-child{margin-top:2px}
-.sub-group>h4{font-size:13.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-d);margin:0 0 12px}
-.sub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.sub-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:left;font-family:inherit;cursor:pointer;color:inherit;display:flex;flex-direction:column;gap:5px;min-height:52px;transition:border-color .2s,box-shadow .2s}
-.sub-item:hover{border-color:var(--brand-teal);box-shadow:0 10px 24px rgba(6,90,135,.10)}
-.sub-item strong{font-size:16px;letter-spacing:-.02em;line-height:1.3}
-.sub-item span{color:var(--muted);font-size:14px;line-height:1.5}
-.sub-item b{color:var(--brand-d);font-size:13.5px;margin-top:auto;padding-top:6px}
-@media(max-width:1100px){#grid{grid-template-columns:1fr 1fr}.sub-grid{grid-template-columns:1fr 1fr}.product-card.open{grid-template-columns:270px 1fr}}
+/* grades page (separate view per product) */
+.grades-hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:34px}
+.grades-hero .ph{border-radius:14px;overflow:hidden;background:var(--wash)}
+.grades-hero .ph img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.grades-hero h1{font-size:clamp(36px,4.4vw,58px);margin:0 0 12px}
+.grades-hero p{color:var(--muted);font-size:17px;line-height:1.6;margin:0}
+.grade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grade-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;text-align:left;font-family:inherit;cursor:pointer;color:inherit;display:flex;flex-direction:column;gap:5px;transition:border-color .2s,box-shadow .2s}
+.grade-item:hover{border-color:var(--brand-teal);box-shadow:0 10px 24px rgba(6,90,135,.10)}
+.grade-item strong{font-size:16.5px;letter-spacing:-.02em;line-height:1.3}
+.grade-item span{color:var(--muted);font-size:14px;line-height:1.5}
+.grade-item b{color:var(--brand-d);font-size:13.5px;margin-top:auto;padding-top:8px}
+.grades-other{display:flex;flex-wrap:wrap;gap:9px;margin-top:36px}
+.grades-other a{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px}
+.grades-other a:hover{border-color:var(--brand-teal);color:var(--brand-d)}
+@media(max-width:1100px){#grid{grid-template-columns:1fr 1fr}.grade-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
 #grid{grid-template-columns:1fr 1fr;gap:26px 14px}
-.product-card.open{grid-template-columns:1fr;gap:6px;padding:18px 16px 20px}
 .product-main .ph{aspect-ratio:1.15}
-.product-card.open .ph{aspect-ratio:1.9}
 .product-main .card-title{font-size:19px;margin-top:12px}
 .product-main .card-sub{font-size:13.5px}
 .product-main .card-cta{padding:10px 14px;min-height:44px;font-size:14px;width:100%;justify-content:center}
-.sub-grid{grid-template-columns:1fr;gap:9px}
-.sub-item{padding:13px 15px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
-.sub-item span{display:none}
-.sub-item b{margin:0;padding:0;white-space:nowrap}
+.grades-hero{grid-template-columns:1fr;gap:18px;margin-bottom:24px}
+.grades-hero .ph img{aspect-ratio:2.1}
+.grade-grid{grid-template-columns:1fr 1fr;gap:10px}
+.grade-item{padding:14px}
+.grade-item strong{font-size:15px}
+.grade-item span{font-size:13px}
 }
 /* quick enquiry popup */
 .qe-backdrop{position:fixed;inset:0;z-index:90;background:rgba(10,25,32,.58);display:none;align-items:flex-end;justify-content:center;padding:0}
@@ -394,6 +394,9 @@ form.enquiry{padding:20px 18px}
 </section>
 </main>
 
+<!-- PRODUCT GRADES PAGE (one proper page per product) -->
+<main id="productView" hidden><div class="page-wrap" style="max-width:1400px" id="productDetail"></div></main>
+
 <!-- INFO / POLICY PAGES -->
 <main id="pageView" hidden>
 
@@ -632,126 +635,98 @@ var PRODUCTS=[
  desc:"ABS, polystyrene, polycarbonate and nylon grades for appliance parts, automotive components and durable goods.",
  tags:["ABS","Polystyrene","Polycarbonate","Nylon 6 / 66"]}
 ];
-/* All sub-categories / grades traded under each product */
+/* Only the grades that sell the most — shown on each product's own page */
 var SUBS={
 "PP Virgin Granules":[
- {g:"Injection moulding grades",items:[
-  ["PP Homopolymer — Injection Moulding","Houseware, buckets, caps & closures, containers and toys"],
-  ["PP Random Copolymer — Injection Moulding","Transparent houseware, food containers and clear moulded parts"],
-  ["PP Impact / Block Copolymer — Injection Moulding","Crates, luggage, dustbins, automotive parts and heavy-duty moulding"],
-  ["PP High-Flow Injection Grade","Thin-wall containers and fast-cycle moulding"]]},
- {g:"Film & raffia grades",items:[
-  ["PP Raffia / Tape Grade","Woven sacks, FIBC bulk bags and PP fabric"],
-  ["PP BOPP Film Grade","Biaxially oriented packaging and lamination film"],
-  ["PP Cast Film (CPP) Grade","Cast polypropylene film for packaging and lamination"],
-  ["PP Extrusion Coating / Lamination Grade","Coating and lamination on paper, film and woven fabric"]]},
- {g:"Extrusion, blow & thermoforming grades",items:[
-  ["PP Extrusion Grade","Sheet, profiles, strapping and extruded articles"],
-  ["PP Blow Moulding Grade","Bottles, jars and hollow containers"],
-  ["PP Thermoforming Grade","Cups, trays, lids and thermoformed sheet"],
-  ["PP-R Random Copolymer — Pipe Grade","Hot & cold water piping and plumbing fittings"]]},
- {g:"Fibre & special grades",items:[
-  ["PP Fibre / Nonwoven Spunbond Grade","Nonwoven fabric, hygiene products and fibres"],
-  ["PP Monofilament Grade","Ropes, nets, brushes and woven fabric"],
-  ["PP Strapping Grade","Box and pallet strapping with high tensile strength"]]}
+ ["PP Homopolymer — Injection Moulding","Houseware, buckets, caps & containers"],
+ ["PP Impact Copolymer — Injection Moulding","Crates, dustbins, luggage & auto parts"],
+ ["PP Random Copolymer","Transparent houseware & food containers"],
+ ["PP Raffia / Tape Grade","Woven sacks, FIBC bags & PP fabric"],
+ ["PP BOPP Film Grade","Packaging & lamination film"],
+ ["PP Thermoforming Grade","Cups, trays, lids & sheet"]
 ],
 "HDPE Granules":[
- {g:"Moulding grades",items:[
-  ["HDPE Injection Moulding Grade","Crates, caps, containers, houseware and pallets"],
-  ["HDPE Blow Moulding Grade","Bottles, jerry cans, drums and chemical containers"],
-  ["HDPE Rotational Moulding Grade","Water tanks and large hollow products"]]},
- {g:"Extrusion & film grades",items:[
-  ["HDPE Pipe Grade (PE 80 / PE 100)","Water, gas and irrigation pressure pipes"],
-  ["HDPE Film Grade","Carry bags, liners and packaging film"],
-  ["HDPE Raffia / Monofilament Grade","Ropes, nets, woven fabric and monofilament"],
-  ["HDPE Wire & Cable Grade","Cable jacketing and insulation applications"]]}
+ ["HDPE Injection Moulding Grade","Crates, caps, containers & pallets"],
+ ["HDPE Blow Moulding Grade","Bottles, jerry cans & drums"],
+ ["HDPE Pipe Grade (PE 100)","Water, gas & irrigation pipes"],
+ ["HDPE Film Grade","Carry bags, liners & packaging film"],
+ ["HDPE Raffia / Monofilament Grade","Ropes, nets & woven fabric"]
 ],
 "LDPE & LLDPE Granules":[
- {g:"LDPE grades",items:[
-  ["LDPE Film Grade","Packaging film, shrink film and liners"],
-  ["LDPE Lamination / Coating Grade","Lamination pouches and extrusion coating"],
-  ["LDPE Injection / Blow Grade","Flexible moulded goods, bottles and caps"],
-  ["LDPE Cable Grade","Wire and cable insulation"]]},
- {g:"LLDPE grades",items:[
-  ["LLDPE Film Grade","Stretch film, packaging film and heavy-duty liners"],
-  ["LLDPE Lamination Grade","Flexible packaging and lamination film"],
-  ["LLDPE Rotational Moulding Grade","Tanks and large moulded products"],
-  ["LLDPE Pipe / Drip Grade","Drip irrigation laterals and flexible pipes"]]}
+ ["LDPE Film Grade","Packaging & shrink film, liners"],
+ ["LDPE Lamination Grade","Lamination pouches & coating"],
+ ["LLDPE Film Grade","Stretch film & heavy-duty liners"],
+ ["LLDPE Lamination Grade","Flexible packaging film"],
+ ["LLDPE Pipe / Drip Grade","Drip irrigation & flexible pipes"]
 ],
 "PVC Resin":[
- {g:"PVC resin grades",items:[
-  ["PVC Pipe Grade Resin","Water, drainage and pressure pipes"],
-  ["PVC Fittings Grade Resin","Injection-moulded pipe fittings and accessories"],
-  ["PVC Profile Grade Resin","Window, door and building profiles"],
-  ["PVC Conduit Grade Resin","Electrical wiring conduit and trunking"],
-  ["PVC Sheet / Film Grade Resin","Rigid sheet, film and thermoformed articles"]]}
+ ["PVC Pipe Grade Resin","Water, drainage & pressure pipes"],
+ ["PVC Fittings Grade Resin","Pipe fittings & accessories"],
+ ["PVC Profile Grade Resin","Window & door profiles"],
+ ["PVC Conduit Grade Resin","Electrical wiring conduit"]
 ],
 "PET Granules":[
- {g:"PET grades",items:[
-  ["PET Bottle Grade","Water, beverage and food bottle preforms"],
-  ["PET Jar / Container Grade","Wide-mouth jars and rigid containers"],
-  ["PET Sheet / Thermoforming Grade","Sheet, trays and blister packaging"],
-  ["PET Film Grade","Packaging and industrial film"],
-  ["PET Strapping Grade","Box and pallet strapping"],
-  ["PET Fibre Grade","Polyester staple fibre and filament applications"]]}
+ ["PET Bottle Grade","Water & beverage bottle preforms"],
+ ["PET Jar / Container Grade","Wide-mouth jars & containers"],
+ ["PET Sheet Grade","Sheet, trays & blister packaging"],
+ ["PET Strapping Grade","Box & pallet strapping"]
 ],
 "Masterbatch":[
- {g:"Colour masterbatch",items:[
-  ["PP Carrier Colour Masterbatch","Colour for PP moulding, raffia and film"],
-  ["PE Carrier Colour Masterbatch","Colour for HDPE, LDPE and LLDPE film and moulding"],
-  ["Universal Colour Masterbatch","One masterbatch across common polymers"],
-  ["Engineering Polymer Colour Masterbatch","Colour for ABS, PS, PC and nylon parts"],
-  ["Custom Shade-Matched Masterbatch","Matched to your shade card or sample"],
-  ["Pearl / Metallic Masterbatch","Pearlescent and metallic-effect finishes"],
-  ["Fluorescent Masterbatch","Bright fluorescent colours for moulded goods"]]},
- {g:"Black masterbatch",items:[
-  ["Black Masterbatch — Film & Raffia","High jetness for film, raffia and woven sacks"],
-  ["Black Masterbatch — Pipe","Black HDPE and PVC pipes with UV protection"],
-  ["Black Masterbatch — Injection Moulding","Crates, automotive and moulded parts"],
-  ["UV Black Masterbatch","Outdoor and long-life UV-resistant products"]]},
- {g:"White masterbatch",items:[
-  ["White Masterbatch — Film","High opacity white film and lamination"],
-  ["White Masterbatch — Injection Moulding","Houseware, containers and caps"],
-  ["High-Loading White Masterbatch","Strong whiteness at low dosage"]]}
+ ["Colour Masterbatch — PP Carrier","Colour for PP moulding, raffia & film"],
+ ["Colour Masterbatch — PE Carrier","Colour for HDPE / LDPE / LLDPE"],
+ ["Black Masterbatch","Film, raffia, pipe & moulding"],
+ ["White Masterbatch","High-opacity white film & moulding"],
+ ["Custom Shade-Matched Masterbatch","Matched to your shade card or sample"]
 ],
 "Engineering Polymers":[
- {g:"Engineering polymers we trade",items:[
-  ["ABS — Injection / Extrusion Grade","Appliance bodies, automotive trims and durable goods"],
-  ["GPPS — General Purpose Polystyrene","Transparent moulded goods and disposables"],
-  ["HIPS — High Impact Polystyrene","Refrigerator liners, trays and appliance parts"],
-  ["Polycarbonate (PC)","Tough, transparent and heat-resistant parts"],
-  ["Nylon 6","Gears, fasteners and engineering components"],
-  ["Nylon 66","High-strength automotive and electrical parts"]]}
+ ["ABS","Appliance bodies & automotive trims"],
+ ["HIPS — High Impact Polystyrene","Refrigerator liners, trays & parts"],
+ ["GPPS — General Purpose Polystyrene","Transparent moulded goods"],
+ ["Polycarbonate (PC)","Tough, transparent, heat-resistant parts"],
+ ["Nylon 6 / 66","Gears, fasteners & engineering parts"]
 ]
 };
+var SLUGS={"PP Virgin Granules":"pp","HDPE Granules":"hdpe","LDPE & LLDPE Granules":"ldpe-lldpe","PVC Resin":"pvc","PET Granules":"pet","Masterbatch":"masterbatch","Engineering Polymers":"engineering-polymers"};
 var grid=document.getElementById('grid'),sel=document.getElementById('fProduct'),qSel=document.getElementById('qProduct');
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-/* photo cards first; clicking a photo reveals that product's grades, clicking a grade opens Quick enquiry */
-PRODUCTS.forEach(function(p,i){
+/* photo cards first; clicking a photo opens that product's own grades page */
+PRODUCTS.forEach(function(p){
   var block=document.createElement('article');block.className='product-card';
-  var html='<button type="button" class="product-main" aria-expanded="false" aria-controls="subs-'+i+'" aria-label="View grades for '+esc(p.name)+'">'+
+  block.innerHTML='<a class="product-main" href="#grades-'+SLUGS[p.name]+'" aria-label="View grades for '+esc(p.name)+'">'+
     '<span class="ph"><img loading="lazy" src="'+p.img+'" alt="'+esc(p.alt)+'"></span>'+
-    '<span class="card-title">'+esc(p.name)+' <span aria-hidden="true">↓</span></span><span class="card-sub">'+esc(p.sub)+'</span>'+
-    '<span class="card-cta">View grades ↓</span></button><div class="product-subs" id="subs-'+i+'">'+
-    '<p class="subs-desc">'+esc(p.desc)+'</p>';
-  (SUBS[p.name]||[]).forEach(function(g){
-    html+='<div class="sub-group"><h4>'+esc(g.g)+'</h4><div class="sub-grid">';
-    g.items.forEach(function(it){
-      html+='<button type="button" class="sub-item" data-enquiry="'+esc(it[0])+'" aria-haspopup="dialog"><strong>'+esc(it[0])+'</strong><span>'+esc(it[1])+'</span><b>Quick enquiry →</b></button>';
-    });
-    html+='</div></div>';
-  });
-  html+='</div>';
-  block.innerHTML=html;
+    '<span class="card-title">'+esc(p.name)+' <span aria-hidden="true">\u2192</span></span><span class="card-sub">'+esc(p.sub)+'</span>'+
+    '<span class="card-cta">View grades \u2192</span></a>';
   grid.appendChild(block);
 });
+/* grades page for one product — compact grid, no long scrolling list */
+function renderProduct(slug){
+  var p=null;
+  PRODUCTS.forEach(function(x){if(SLUGS[x.name]===slug)p=x});
+  if(!p)return false;
+  var html='<a class="back-link" href="#products"><b>\u2190</b> All products</a>'+
+    '<div class="grades-hero"><div><h1>'+esc(p.name)+'</h1><p>'+esc(p.desc)+'</p></div>'+
+    '<div class="ph"><img src="'+p.img+'" alt="'+esc(p.alt)+'"></div></div>'+
+    '<div class="grade-grid">';
+  (SUBS[p.name]||[]).forEach(function(it){
+    html+='<button type="button" class="grade-item" data-enquiry="'+esc(it[0])+'" aria-haspopup="dialog"><strong>'+esc(it[0])+'</strong><span>'+esc(it[1])+'</span><b>Quick enquiry \u2192</b></button>';
+  });
+  html+='</div><p class="note">Need another grade? Tell us your product and process — we will match the right grade. <a class="qe-open" href="#contact" style="color:var(--brand-d);font-weight:700">Request a quote \u2192</a></p>'+
+    '<div class="grades-other">';
+  PRODUCTS.forEach(function(x){
+    if(x.name!==p.name)html+='<a href="#grades-'+SLUGS[x.name]+'">'+esc(x.name)+'</a>';
+  });
+  html+='</div>';
+  document.getElementById('productDetail').innerHTML=html;
+  document.title=p.name+' Grades | Polymatix Polymer Pvt. Ltd.';
+  return true;
+}
 function fillSelect(target){
   PRODUCTS.forEach(function(p){
     var og=document.createElement('optgroup');og.label=p.name;
     var o=document.createElement('option');o.value=p.name;o.textContent=p.name+' — all grades';og.appendChild(o);
-    (SUBS[p.name]||[]).forEach(function(g){g.items.forEach(function(it){
+    (SUBS[p.name]||[]).forEach(function(it){
       var so=document.createElement('option');so.value=it[0];so.textContent=it[0];og.appendChild(so);
-    })});
+    });
     target.appendChild(og);
   });
   ['EVA Granules','Other / not sure'].forEach(function(n){
@@ -779,29 +754,12 @@ function closeQuickEnquiry(){
   document.body.classList.remove('qe-lock');
   if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
 }
-/* click a product photo -> its grades open below it (one product at a time) */
-document.querySelectorAll('.product-card').forEach(function(card){
-  var btn=card.querySelector('.product-main'),cta=card.querySelector('.card-cta');
-  btn.onclick=function(){
-    var wasOpen=card.classList.contains('open');
-    document.querySelectorAll('.product-card.open').forEach(function(c){
-      c.classList.remove('open');
-      c.querySelector('.product-main').setAttribute('aria-expanded','false');
-      c.querySelector('.card-cta').textContent='View grades ↓';
-    });
-    if(!wasOpen){
-      card.classList.add('open');
-      btn.setAttribute('aria-expanded','true');
-      cta.textContent='Hide grades ↑';
-      setTimeout(function(){card.scrollIntoView({behavior:'smooth',block:'start'})},30);
-    }
-  };
-});
-document.querySelectorAll('[data-enquiry]').forEach(function(el){
-  el.onclick=function(){openQuickEnquiry(el.getAttribute('data-enquiry'))};
-});
-document.querySelectorAll('.qe-open').forEach(function(el){
-  el.addEventListener('click',function(e){e.preventDefault();openQuickEnquiry();});
+/* grade tap (on any grades page) opens Quick enquiry with it selected */
+document.addEventListener('click',function(e){
+  var el=e.target.closest?e.target.closest('[data-enquiry]'):null;
+  if(el)openQuickEnquiry(el.getAttribute('data-enquiry'));
+  var q=e.target.closest?e.target.closest('.qe-open'):null;
+  if(q){e.preventDefault();openQuickEnquiry();}
 });
 qSel.addEventListener('change',function(){qeName.textContent=qSel.value;sel.value=qSel.value;});
 document.getElementById('qeClose').onclick=closeQuickEnquiry;
@@ -826,7 +784,7 @@ burger.onclick=function(){var o=nav.classList.toggle('open');burger.setAttribute
 nav.addEventListener('click',function(){nav.classList.remove('open')});
 var links=nav.querySelectorAll('a'),secs=['home','products','applications','about','contact'].map(function(id){return document.getElementById(id)});
 window.addEventListener('scroll',function(){
-  if(!document.getElementById('pageView').hidden)return;
+  if(!document.getElementById('pageView').hidden||!document.getElementById('productView').hidden)return;
   var y=window.scrollY+140,cur=0;
   secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
   var curId=['home','products','products','about','contact'][cur];
@@ -834,21 +792,25 @@ window.addEventListener('scroll',function(){
 },{passive:true});
 /* page router: policy / info pages + home sections */
 var PAGES={privacy:'Privacy Policy',terms:'Terms & Conditions',cookies:'Cookie Policy',disclaimer:'Disclaimer',faq:'FAQ'};
-var homeView=document.getElementById('homeView'),pageView=document.getElementById('pageView');
+var homeView=document.getElementById('homeView'),pageView=document.getElementById('pageView'),productView=document.getElementById('productView');
 function jumpTo(y){var de=document.documentElement,prev=de.style.scrollBehavior;de.style.scrollBehavior='auto';window.scrollTo(0,y);requestAnimationFrame(function(){window.scrollTo(0,y);});setTimeout(function(){window.scrollTo(0,y);de.style.scrollBehavior=prev;},60);}
 function route(){
   var h=(location.hash||'#home').slice(1);
   nav.classList.remove('open');burger.setAttribute('aria-expanded','false');
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
-  if(PAGES[h]){
-    homeView.hidden=true;pageView.hidden=false;
+  if(h.indexOf('grades-')===0&&renderProduct(h.slice(7))){
+    homeView.hidden=true;pageView.hidden=true;productView.hidden=false;
+    links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#products')});
+    jumpTo(0);
+  }else if(PAGES[h]){
+    homeView.hidden=true;pageView.hidden=false;productView.hidden=true;
     document.querySelectorAll('.page').forEach(function(p){p.hidden=(p.id!=='page-'+h)});
     links.forEach(function(a){a.classList.remove('active')});
     document.title=PAGES[h]+' | Polymatix Polymer Pvt. Ltd.';
     jumpTo(0);
   }else{
-    var wasPage=!pageView.hidden;
-    pageView.hidden=true;homeView.hidden=false;
+    var wasPage=!pageView.hidden||!productView.hidden;
+    pageView.hidden=true;productView.hidden=true;homeView.hidden=false;
     document.title='Polymatix Polymer Pvt. Ltd. | Virgin Polymer Granules';
     var target=document.getElementById(h)||document.getElementById('home');
     if(wasPage&&target){
