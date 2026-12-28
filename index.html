@@ -176,6 +176,12 @@ form .row,.form-btns{grid-template-columns:1fr}
 .hero-cta .btn{flex:1}
 }
 @media(max-width:420px){.grid{grid-template-columns:1fr}}
+/* floating WhatsApp — thumb reach, bottom right */
+.wa-float{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:background .2s,transform .15s}
+.wa-float:hover{background:#1fb857}
+.wa-float:active{transform:scale(.95)}
+.wa-float:focus-visible{outline:3px solid #101010;outline-offset:3px}
+@media(max-width:720px){.wa-float{right:16px;width:58px;height:58px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -202,7 +208,7 @@ form .row,.form-btns{grid-template-columns:1fr}
     <div>
       <div class="eyebrow">Polymatix Polymer Pvt. Ltd.</div>
       <h1>Polymer Granules Supplier</h1>
-      <p>Virgin PP, HDPE, LDPE, PVC and PET granules for injection moulding, extrusion, blow moulding and film plants.</p>
+      <p>Virgin PP, HDPE, LDPE, PVC and PET granules, sourced from India's leading polymer manufacturers and supplied to injection moulding, extrusion, blow moulding and film plants.</p>
       <div class="hero-cta">
         <a class="btn btn-orange" href="#products">Explore products <span aria-hidden="true">↓</span></a>
         <a class="btn btn-outline" href="https://wa.me/918279730355?text=Hello%20Polymatix%2C%20I%20want%20a%20quote%20for%20polymer%20granules." target="_blank" rel="noopener">
@@ -231,8 +237,8 @@ form .row,.form-btns{grid-template-columns:1fr}
 <section class="apps" id="applications">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Made from our granules</h2>
-      <p>From packaging film to pipes and auto parts — the end products manufacturers make with Polymatix Polymer Pvt. Ltd. virgin granules and masterbatch.</p>
+      <h2>Made from the granules we supply</h2>
+      <p>Virgin polymer is produced by India's large petrochemical manufacturers — Polymatix sources that material and supplies it to the moulders and processors who turn it into these end products.</p>
     </div>
     <div class="app-grid">
       <div class="app-item">
@@ -293,12 +299,12 @@ form .row,.form-btns{grid-template-columns:1fr}
   <div class="wrap about-grid">
     <div>
       <h2>About Polymatix Polymer Pvt. Ltd.</h2>
-      <p class="lead">Polymatix Polymer Pvt. Ltd. supplies virgin polymer granules and masterbatch to plastic manufacturers. Led by Director Gaurav Agnihotri, we help moulders and processors pick the right grade for their machine, product and budget — and keep supply consistent lot after lot.</p>
+      <p class="lead">Polymatix Polymer Pvt. Ltd. supplies virgin polymer granules sourced from India's large petrochemical manufacturers, along with masterbatch, to plastic processors. Led by Director Gaurav Agnihotri, we help moulders and processors pick the right grade for their machine, product and budget — and keep supply consistent lot after lot.</p>
     </div>
     <div class="acc" id="acc">
       <div class="acc-item open">
         <button class="acc-btn" aria-expanded="true">Virgin granules, consistent lots <i>×</i></button>
-        <div class="acc-body">Virgin PP, HDPE, LDPE, LLDPE, PVC and PET granules with consistent melt flow and colour, so your machine settings and finished quality stay stable from lot to lot.</div>
+        <div class="acc-body">Virgin PP, HDPE, LDPE, LLDPE, PVC and PET granules produced by large petrochemical manufacturers and supplied with consistent melt flow and colour, so your machine settings and finished quality stay stable from lot to lot.</div>
       </div>
       <div class="acc-item">
         <button class="acc-btn" aria-expanded="false">Grades for every process <i>+</i></button>
@@ -487,7 +493,7 @@ form .row,.form-btns{grid-template-columns:1fr}
     <p class="updated">Virgin granules, grades, pricing and delivery — quick answers.</p>
     <div class="page-body">
       <details class="faq-item"><summary>Which polymers does Polymatix Polymer Pvt. Ltd. supply?</summary><p>Virgin PP, HDPE, LDPE, LLDPE, PVC and PET granules, colour, black and white masterbatch, and engineering polymers such as ABS, PS, PC and nylon. See the <a href="#products">product series</a> for applications.</p></details>
-      <details class="faq-item"><summary>Do you supply virgin material only?</summary><p>Yes. We deal in virgin polymer granules and masterbatch for manufacturers who cannot compromise on finish, strength and lot-to-lot consistency.</p></details>
+      <details class="faq-item"><summary>Do you supply virgin material only?</summary><p>Yes. Virgin polymer is produced by India's large petrochemical manufacturers; we source and supply those virgin granules, along with masterbatch, to processors who cannot compromise on finish, strength and lot-to-lot consistency.</p></details>
       <details class="faq-item"><summary>How do I get the latest price?</summary><p>Polymer prices change with the market, so prices are quoted on request. Send the product, grade, quantity and delivery city through the <a href="#contact">quote form</a>, WhatsApp or email, and we will confirm the current rate.</p></details>
       <details class="faq-item"><summary>What is the minimum order quantity?</summary><p>It depends on the grade and packing. Standard packing is 25&nbsp;kg bags, and bulk quantities are available for regular buyers. Share your requirement and we will confirm what works for that grade.</p></details>
       <details class="faq-item"><summary>I don't know which grade I need. Can you help?</summary><p>Yes. Tell us what you manufacture, your process (injection, blow, extrusion, film, pipe or thermoforming) and your machine, and we will suggest the polymer, grade and MFI before quoting.</p></details>
@@ -545,6 +551,10 @@ form .row,.form-btns{grid-template-columns:1fr}
     </div>
   </div>
 </footer>
+
+<a class="wa-float" href="https://wa.me/918279730355?text=Hello%20Polymatix%2C%20I%20want%20a%20quote%20for%20polymer%20granules." target="_blank" rel="noopener" aria-label="Chat on WhatsApp with Devashish Rajauriya, Director" title="Chat on WhatsApp">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.5 1.5-1.5 2-3 1.8C10.5 15.6 8.4 13.5 7.7 9c-.2-1.5.3-2.5 1.8-3l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></svg>
+</a>
 
 <script>
 var PRODUCTS=[
