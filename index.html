@@ -63,7 +63,6 @@ h2{font-size:clamp(38px,4vw,58px);line-height:1.05;letter-spacing:-.05em;margin:
 .product-main:hover .card-title span{color:var(--brand)}
 .product-card.open .card-title span{transform:rotate(180deg)}
 .product-main .card-sub{display:block;color:var(--muted);font-size:15px;line-height:1.55}
-.product-main .card-count{display:block;margin-top:8px;color:var(--muted);font-size:13.5px;font-weight:600}
 .product-main .card-cta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;font-size:15px;color:#fff;background:var(--brand-grad);border-radius:8px;padding:12px 20px;min-height:48px}
 .product-subs{display:none;min-width:0}
 .product-card.open .product-subs{display:block}
@@ -267,7 +266,6 @@ form.enquiry{padding:20px 18px}
       <a class="view-all qe-open" href="#contact">Request price for any product <b>→</b></a>
     </div>
     <div id="grid"></div>
-    <p class="note">Tap any product photo to see all its grades and sub-categories. Then tap a grade — the Quick enquiry opens with it already selected, ready to send on WhatsApp or email. Not sure of the grade or MFI? Tell us your end product and process, and we will match the right grade before quoting.</p>
   </div>
 </section>
 
@@ -727,7 +725,6 @@ var SUBS={
 ]
 };
 var grid=document.getElementById('grid'),sel=document.getElementById('fProduct'),qSel=document.getElementById('qProduct');
-function subCount(p){var n=0;(SUBS[p.name]||[]).forEach(function(g){n+=g.items.length});return n}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 /* photo cards first; clicking a photo reveals that product's grades, clicking a grade opens Quick enquiry */
 PRODUCTS.forEach(function(p,i){
@@ -735,7 +732,6 @@ PRODUCTS.forEach(function(p,i){
   var html='<button type="button" class="product-main" aria-expanded="false" aria-controls="subs-'+i+'" aria-label="View grades for '+esc(p.name)+'">'+
     '<span class="ph"><img loading="lazy" src="'+p.img+'" alt="'+esc(p.alt)+'"></span>'+
     '<span class="card-title">'+esc(p.name)+' <span aria-hidden="true">↓</span></span><span class="card-sub">'+esc(p.sub)+'</span>'+
-    '<span class="card-count">'+subCount(p)+' sub-categories &amp; grades</span>'+
     '<span class="card-cta">View grades ↓</span></button><div class="product-subs" id="subs-'+i+'">'+
     '<p class="subs-desc">'+esc(p.desc)+'</p>';
   (SUBS[p.name]||[]).forEach(function(g){
