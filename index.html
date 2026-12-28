@@ -8,7 +8,7 @@
 <title>Polymatix Polymer Pvt. Ltd. | Virgin Polymer Granules</title>
 <meta name="description" content="Polymatix Polymer Pvt. Ltd. supplies virgin polymer granules — PP, HDPE, LDPE, LLDPE, PVC, PET and masterbatch for plastic manufacturers.">
 <style>
-:root{--ink:#171819;--muted:#56595e;--line:#dedfe1;--wash:#f7f7f8;--hero:#f3f3f5;--orange:#ff4f00;--orange-d:#d94300;--peach:#fff1e9;--header:82px;scroll-behavior:smooth;scroll-padding-top:var(--header)}
+:root{--ink:#171819;--muted:#56595e;--line:#d9e4e8;--wash:#f3f8f9;--hero:#edf5f7;--brand:#0878a8;--brand-d:#065a87;--brand-teal:#14a89b;--brand-wash:#e3f2f5;--brand-grad:linear-gradient(120deg,#0a5da8 0%,#0da3b5 58%,#2cb67f 100%);--header:82px;scroll-behavior:smooth;scroll-padding-top:var(--header)}
 *{box-sizing:border-box}
 body{font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);margin:0;background:#fff;-webkit-font-smoothing:antialiased;overflow-anchor:none;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 a{color:inherit;text-decoration:none}
@@ -20,18 +20,18 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 .logo{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:800;letter-spacing:-.04em;color:#101010;line-height:1;white-space:nowrap}
 .logo-mark{flex:0 0 auto;height:54px;display:block}
 .logo-mark img{height:100%;width:auto;display:block}
-.logo em{font-style:normal;color:var(--orange)}
+.logo em{font-style:normal;color:var(--brand)}
 .logo small{display:block;font-size:9px;font-weight:700;letter-spacing:.32em;color:var(--muted);margin-top:3px}
 nav{display:flex;gap:clamp(22px,3.5vw,56px)}
 nav a{font-size:15px;padding:10px 2px;position:relative;color:#222}
-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:2px;background:var(--orange);transition:right .25s}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:2px;background:var(--brand-grad);transition:right .25s}
 nav a:hover::after,nav a.active::after{right:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:8px;font-weight:700;font-size:15px;padding:15px 26px;border:1px solid transparent;cursor:pointer;font-family:inherit;min-height:52px;transition:background .2s,transform .15s}
 .btn:active{transform:scale(.98)}
 .btn-black{background:#101010;color:#fff;padding:14px 22px}
 .btn-black:hover{background:#2a2a2a}
-.btn-orange{background:var(--orange);color:#fff}
-.btn-orange:hover{background:var(--orange-d)}
+.btn-brand{background:var(--brand-grad);color:#fff}
+.btn-brand:hover{background:linear-gradient(120deg,#084f8f 0%,#0b8fa0 58%,#239e6e 100%)}
 .btn-outline{background:transparent;border-color:#cbccce;color:var(--ink)}
 .btn-outline:hover{border-color:#101010}
 .burger{display:none;background:none;border:0;cursor:pointer;padding:12px;flex-direction:column;gap:6px}
@@ -40,7 +40,7 @@ nav a:hover::after,nav a.active::after{right:0}
 .hero{background:var(--hero);overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:40px;padding-top:clamp(56px,7vw,110px);padding-bottom:clamp(56px,7vw,110px)}
 .eyebrow{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-.eyebrow::before{content:"";width:34px;height:3px;background:var(--orange)}
+.eyebrow::before{content:"";width:34px;height:3px;background:var(--brand-grad)}
 h1{font-size:clamp(48px,5.55vw,90px);line-height:1.01;letter-spacing:-.059em;margin:24px 0 21px;color:#141516;font-weight:700}
 .hero p{font-size:clamp(18px,1.6vw,23px);line-height:1.5;color:var(--muted);max-width:520px;margin:0 0 36px}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
@@ -51,7 +51,7 @@ section{padding:clamp(64px,7vw,110px) 0}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px}
 h2{font-size:clamp(38px,4vw,58px);line-height:1.05;letter-spacing:-.05em;margin:0;color:#141516}
 .view-all{font-weight:700;font-size:15px;white-space:nowrap;padding:12px 0}
-.view-all b{color:var(--orange);font-size:19px;margin-left:8px}
+.view-all b{color:var(--brand);font-size:19px;margin-left:8px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px}
 .card{cursor:pointer;background:none;border:0;text-align:left;font-family:inherit;padding:0;color:inherit}
 .card .ph{background:var(--wash);border-radius:12px;overflow:hidden;aspect-ratio:1.28}
@@ -59,9 +59,9 @@ h2{font-size:clamp(38px,4vw,58px);line-height:1.05;letter-spacing:-.05em;margin:
 .card:hover .ph img{transform:scale(1.05)}
 .card h3{font-size:clamp(19px,1.55vw,24px);letter-spacing:-.03em;margin:18px 0 5px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .card h3 span{font-weight:400;font-size:19px;transition:transform .2s,color .2s}
-.card:hover h3 span{transform:translate(3px,-3px);color:var(--orange)}
+.card:hover h3 span{transform:translate(3px,-3px);color:var(--brand)}
 .card p{margin:0;color:var(--muted);font-size:15px}
-.card.sel h3{color:var(--orange-d)}
+.card.sel h3{color:var(--brand-d)}
 .note{color:var(--muted);font-size:14px;margin-top:36px}
 .detail{display:none;margin-top:34px;background:var(--wash);border-radius:14px;padding:clamp(24px,3vw,40px)}
 .detail.open{display:block}
@@ -79,7 +79,7 @@ h2{font-size:clamp(38px,4vw,58px);line-height:1.05;letter-spacing:-.05em;margin:
 .app-img img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .45s ease}
 .app-item:hover .app-img img{transform:scale(1.04)}
 .app-item h3{font-size:clamp(21px,1.8vw,26px);letter-spacing:-.03em;margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
-.app-item h3 span{color:var(--orange);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.app-item h3 span{color:#3ec6b8;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .app-item p{color:#b9bbbe;font-size:16px;line-height:1.65;margin:0 0 18px;max-width:520px}
 .app-tags{display:flex;flex-wrap:wrap;gap:8px}
 .app-tags span{border:1px solid #3a3b3d;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;color:#e8e9ea}
@@ -96,13 +96,13 @@ h2{font-size:clamp(38px,4vw,58px);line-height:1.05;letter-spacing:-.05em;margin:
 /* quote */
 .quote-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(40px,6vw,110px)}
 .feat{display:flex;gap:18px;margin-top:38px}
-.feat .ic{flex:0 0 46px;width:46px;height:46px;border-radius:11px;background:var(--peach);display:grid;place-items:center;color:var(--orange-d)}
+.feat .ic{flex:0 0 46px;width:46px;height:46px;border-radius:11px;background:var(--brand-wash);display:grid;place-items:center;color:var(--brand-d)}
 .feat h3{margin:2px 0 7px;font-size:21px;letter-spacing:-.02em}
 .feat p{margin:0;color:var(--muted);font-size:16.5px;line-height:1.55;max-width:430px}
 .direct{border-top:1px solid var(--line);margin-top:44px;padding-top:30px}
 .direct h3{font-size:21px;margin:0 0 18px;letter-spacing:-.02em}
 .direct a{display:flex;align-items:center;gap:13px;font-weight:700;font-size:17px;padding:8px 0;min-height:40px}
-.direct a svg{color:var(--orange-d);flex:0 0 auto}
+.direct a svg{color:var(--brand-d);flex:0 0 auto}
 .direct small{display:block;color:var(--muted);font-size:14.5px;margin:4px 0 0 35px}
 .person{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:12px 0 4px 35px;border-top:1px solid #f1f2f4;margin-top:8px}
 .person strong{font-size:17px}
@@ -112,7 +112,7 @@ label{display:block;font-weight:700;font-size:14.5px;margin:0 0 9px}
 .field{margin-bottom:22px}
 input,textarea,select{width:100%;font-family:inherit;font-size:16px;padding:16px;border:1px solid #cbccce;border-radius:9px;background:#fff;color:var(--ink);min-height:54px}
 textarea{min-height:128px;resize:vertical}
-input:focus,textarea:focus,select:focus{outline:2px solid var(--orange);outline-offset:1px;border-color:transparent}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:transparent}
 .form-btns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
 .fine{color:var(--muted);font-size:13.5px;margin-top:16px}
 .fine a{text-decoration:underline}
@@ -124,18 +124,18 @@ footer{border-top:1px solid #eaeaec;padding:64px 0 0;background:#fff}
 .foot-brand p{color:var(--muted);font-size:15px;line-height:1.6;margin:20px 0 0;max-width:320px}
 .foot-col h3{font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin:6px 0 18px;color:#141516}
 .foot-col a{display:block;color:var(--muted);font-size:15px;padding:7px 0}
-.foot-col a:hover{color:var(--orange-d)}
+.foot-col a:hover{color:var(--brand-d)}
 .foot-col p{color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 10px}
 .foot-col p strong{color:var(--ink)}
 .foot-bar{border-top:1px solid #eaeaec;padding:24px 0 34px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .foot-bar p{color:var(--muted);font-size:14.5px;margin:0}
 .foot-bar .links{display:flex;gap:28px;flex-wrap:wrap}
 .foot-bar .links a{font-size:14.5px;padding:8px 0}
-.foot-bar .links a:hover{color:var(--orange-d)}
+.foot-bar .links a:hover{color:var(--brand-d)}
 /* policy / info pages */
 .page-wrap{max-width:880px;margin:0 auto;padding:clamp(48px,6vw,84px) clamp(20px,4.5vw,64px) clamp(64px,7vw,100px)}
 .back-link{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;padding:10px 0;margin-bottom:26px}
-.back-link b{color:var(--orange);font-size:18px}
+.back-link b{color:var(--brand);font-size:18px}
 .page-title{font-size:clamp(40px,4.6vw,64px);margin:0 0 14px}
 .updated{color:var(--muted);font-size:14.5px;margin:0 0 40px;padding-bottom:28px;border-bottom:1px solid var(--line)}
 .page-body h3{font-size:23px;letter-spacing:-.02em;margin:38px 0 12px;color:#141516}
@@ -143,7 +143,7 @@ footer{border-top:1px solid #eaeaec;padding:64px 0 0;background:#fff}
 .page-body p{margin:0 0 16px}
 .page-body ul{margin:0 0 18px;padding-left:22px}
 .page-body li{margin-bottom:9px}
-.page-body a{color:var(--orange-d);font-weight:600;text-decoration:underline}
+.page-body a{color:var(--brand-d);font-weight:600;text-decoration:underline}
 .page-body strong{color:var(--ink)}
 .page-cta{background:var(--wash);border-radius:14px;padding:clamp(24px,3vw,36px);margin-top:48px}
 .page-cta h3{margin-top:0}
@@ -152,7 +152,7 @@ footer{border-top:1px solid #eaeaec;padding:64px 0 0;background:#fff}
 .faq-item:first-of-type{border-top:1px solid var(--line)}
 .faq-item summary{cursor:pointer;font-weight:700;font-size:19px;letter-spacing:-.02em;padding:24px 2px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
 .faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary::after{content:"+";font-weight:400;font-size:26px;line-height:1;color:var(--orange-d)}
+.faq-item summary::after{content:"+";font-weight:400;font-size:26px;line-height:1;color:var(--brand-d)}
 .faq-item[open] summary::after{content:"×"}
 .faq-item p{padding:0 2px 26px;margin:0;max-width:720px}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.hero-grid,.about-grid,.quote-grid{grid-template-columns:1fr}.hero-img{order:2}.foot-grid{grid-template-columns:1fr 1fr}.app-grid{grid-template-columns:1fr}}
@@ -210,7 +210,7 @@ form .row,.form-btns{grid-template-columns:1fr}
       <h1>Polymer Granules Supplier</h1>
       <p>Virgin PP, HDPE, LDPE, PVC and PET granules, sourced from India's leading polymer manufacturers and supplied to injection moulding, extrusion, blow moulding and film plants.</p>
       <div class="hero-cta">
-        <a class="btn btn-orange" href="#products">Explore products <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-brand" href="#products">Explore products <span aria-hidden="true">↓</span></a>
         <a class="btn btn-outline" href="https://wa.me/918279730355?text=Hello%20Polymatix%2C%20I%20want%20a%20quote%20for%20polymer%20granules." target="_blank" rel="noopener">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.5 1.5-1.5 2-3 1.8C10.5 15.6 8.4 13.5 7.7 9c-.2-1.5.3-2.5 1.8-3l1 2.5L9 9.5z" fill="currentColor" stroke="none"/></svg>
           WhatsApp</a>
@@ -356,7 +356,7 @@ form .row,.form-btns{grid-template-columns:1fr}
       <div class="field"><label for="fMsg">Message *</label><textarea id="fMsg" placeholder="Describe the grade, quantity and delivery destination."></textarea></div>
       <p class="err" id="err">Please fill Name, Company, a valid Email and Message.</p>
       <div class="form-btns">
-        <button type="button" class="btn btn-orange" id="sendWa">WhatsApp</button>
+        <button type="button" class="btn btn-brand" id="sendWa">WhatsApp</button>
         <button type="button" class="btn btn-outline" id="sendMail">Email</button>
       </div>
       <p class="fine">Review and send your request in the app you choose. <a href="#privacy">Privacy Policy</a></p>
@@ -503,7 +503,7 @@ form .row,.form-btns{grid-template-columns:1fr}
       <div class="page-cta">
         <h3>Still have a question?</h3>
         <p>Talk to our directors, Gaurav Agnihotri or Devashish Rajauriya — share your product, quantity and delivery city for pricing and grade guidance.</p>
-        <a class="btn btn-orange" href="#contact">Request a quote ↗</a>
+        <a class="btn btn-brand" href="#contact">Request a quote ↗</a>
       </div>
     </div>
   </div>
@@ -601,7 +601,7 @@ function selectProduct(i,scroll){
   detail.className='detail open';
   detail.innerHTML='<h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="tags">'+
     p.tags.map(function(t){return '<span>'+t+'</span>'}).join('')+
-    '</div><a class="btn btn-orange" href="#contact" id="detailCta">Request price for '+p.name+' ↗</a>';
+    '</div><a class="btn btn-brand" href="#contact" id="detailCta">Request price for '+p.name+' ↗</a>';
   document.getElementById('detailCta').onclick=function(){
     var m=document.getElementById('fMsg');
     if(!m.value)m.value='I want the latest price for '+p.name+'.';
