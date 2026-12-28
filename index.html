@@ -50,19 +50,24 @@ section{padding:clamp(64px,7vw,110px) 0}
 h2{font-size:clamp(38px,4vw,58px);line-height:1.05;letter-spacing:-.05em;margin:0;color:#141516}
 .view-all{font-weight:700;font-size:15px;white-space:nowrap;padding:12px 0}
 .view-all b{color:var(--brand);font-size:19px;margin-left:8px}
-/* every product shown with all its sub-categories */
-.product-block{display:grid;grid-template-columns:320px 1fr;gap:clamp(24px,3.5vw,52px);border-top:1px solid var(--line);padding:clamp(30px,3.5vw,48px) 0;align-items:start}
-.product-block:last-of-type{border-bottom:1px solid var(--line)}
-.product-main{cursor:pointer;background:none;border:0;text-align:left;font-family:inherit;padding:0;color:inherit;width:100%}
-.product-main .ph{background:var(--wash);border-radius:12px;overflow:hidden;aspect-ratio:1.28}
+/* product photo cards first — click a photo to reveal that product's grades */
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 24px;align-items:start}
+.product-card{min-width:0}
+.product-card.open{grid-column:1/-1;display:grid;grid-template-columns:340px 1fr;gap:clamp(24px,3.5vw,52px);align-items:start;background:var(--wash);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.6vw,32px)}
+.product-main{cursor:pointer;background:none;border:0;text-align:left;font-family:inherit;padding:0;color:inherit;width:100%;display:block}
+.product-main .ph{display:block;background:var(--wash);border-radius:12px;overflow:hidden;aspect-ratio:1.28}
 .product-main .ph img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
 .product-main:hover .ph img{transform:scale(1.05)}
-.product-main h3{font-size:clamp(24px,2vw,30px);letter-spacing:-.035em;margin:18px 0 5px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.product-main h3 span{font-weight:400;font-size:20px;transition:transform .2s,color .2s}
-.product-main:hover h3 span{transform:translate(3px,-3px);color:var(--brand)}
-.product-main p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.product-main .card-title{font-size:clamp(23px,2vw,29px);font-weight:700;letter-spacing:-.035em;margin:18px 0 5px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;line-height:1.15}
+.product-main .card-title span{font-weight:400;font-size:20px;transition:transform .2s,color .2s}
+.product-main:hover .card-title span{color:var(--brand)}
+.product-card.open .card-title span{transform:rotate(180deg)}
+.product-main .card-sub{display:block;color:var(--muted);font-size:15px;line-height:1.55}
 .product-main .card-count{display:block;margin-top:8px;color:var(--muted);font-size:13.5px;font-weight:600}
 .product-main .card-cta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;font-size:15px;color:#fff;background:var(--brand-grad);border-radius:8px;padding:12px 20px;min-height:48px}
+.product-subs{display:none;min-width:0}
+.product-card.open .product-subs{display:block}
+.subs-desc{color:var(--muted);font-size:15.5px;line-height:1.6;margin:2px 0 20px;max-width:720px}
 .note{color:var(--muted);font-size:14.5px;margin-top:28px}
 .sub-group{margin-top:26px}
 .sub-group:first-child{margin-top:2px}
@@ -73,10 +78,15 @@ h2{font-size:clamp(38px,4vw,58px);line-height:1.05;letter-spacing:-.05em;margin:
 .sub-item strong{font-size:16px;letter-spacing:-.02em;line-height:1.3}
 .sub-item span{color:var(--muted);font-size:14px;line-height:1.5}
 .sub-item b{color:var(--brand-d);font-size:13.5px;margin-top:auto;padding-top:6px}
-@media(max-width:1100px){.sub-grid{grid-template-columns:1fr 1fr}.product-block{grid-template-columns:260px 1fr}}
+@media(max-width:1100px){#grid{grid-template-columns:1fr 1fr}.sub-grid{grid-template-columns:1fr 1fr}.product-card.open{grid-template-columns:270px 1fr}}
 @media(max-width:760px){
-.product-block{grid-template-columns:1fr;gap:20px;padding:28px 0}
-.product-main .ph{aspect-ratio:1.9}
+#grid{grid-template-columns:1fr 1fr;gap:26px 14px}
+.product-card.open{grid-template-columns:1fr;gap:6px;padding:18px 16px 20px}
+.product-main .ph{aspect-ratio:1.15}
+.product-card.open .ph{aspect-ratio:1.9}
+.product-main .card-title{font-size:19px;margin-top:12px}
+.product-main .card-sub{font-size:13.5px}
+.product-main .card-cta{padding:10px 14px;min-height:44px;font-size:14px;width:100%;justify-content:center}
 .sub-grid{grid-template-columns:1fr;gap:9px}
 .sub-item{padding:13px 15px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
 .sub-item span{display:none}
@@ -257,7 +267,7 @@ form.enquiry{padding:20px 18px}
       <a class="view-all qe-open" href="#contact">Request price for any product <b>→</b></a>
     </div>
     <div id="grid"></div>
-    <p class="note">Every product above shows all its sub-categories. Tap any product or sub-category — the Quick enquiry opens with it already selected, ready to send on WhatsApp or email. Not sure of the grade or MFI? Tell us your end product and process, and we will match the right grade before quoting.</p>
+    <p class="note">Tap any product photo to see all its grades and sub-categories. Then tap a grade — the Quick enquiry opens with it already selected, ready to send on WhatsApp or email. Not sure of the grade or MFI? Tell us your end product and process, and we will match the right grade before quoting.</p>
   </div>
 </section>
 
@@ -719,14 +729,15 @@ var SUBS={
 var grid=document.getElementById('grid'),sel=document.getElementById('fProduct'),qSel=document.getElementById('qProduct');
 function subCount(p){var n=0;(SUBS[p.name]||[]).forEach(function(g){n+=g.items.length});return n}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-/* every product is shown with ALL its sub-categories; tapping any of them opens the Quick enquiry */
-PRODUCTS.forEach(function(p){
-  var block=document.createElement('div');block.className='product-block';
-  var html='<button type="button" class="product-main" data-enquiry="'+esc(p.name)+'" aria-haspopup="dialog" aria-label="Quick enquiry for '+esc(p.name)+'">'+
-    '<span class="ph" style="display:block"><img loading="lazy" src="'+p.img+'" alt="'+esc(p.alt)+'"></span>'+
-    '<h3>'+esc(p.name)+' <span aria-hidden="true">↗</span></h3><p>'+esc(p.sub)+'</p>'+
+/* photo cards first; clicking a photo reveals that product's grades, clicking a grade opens Quick enquiry */
+PRODUCTS.forEach(function(p,i){
+  var block=document.createElement('article');block.className='product-card';
+  var html='<button type="button" class="product-main" aria-expanded="false" aria-controls="subs-'+i+'" aria-label="View grades for '+esc(p.name)+'">'+
+    '<span class="ph"><img loading="lazy" src="'+p.img+'" alt="'+esc(p.alt)+'"></span>'+
+    '<span class="card-title">'+esc(p.name)+' <span aria-hidden="true">↓</span></span><span class="card-sub">'+esc(p.sub)+'</span>'+
     '<span class="card-count">'+subCount(p)+' sub-categories &amp; grades</span>'+
-    '<span class="card-cta">Quick enquiry ↗</span></button><div class="product-subs">';
+    '<span class="card-cta">View grades ↓</span></button><div class="product-subs" id="subs-'+i+'">'+
+    '<p class="subs-desc">'+esc(p.desc)+'</p>';
   (SUBS[p.name]||[]).forEach(function(g){
     html+='<div class="sub-group"><h4>'+esc(g.g)+'</h4><div class="sub-grid">';
     g.items.forEach(function(it){
@@ -772,6 +783,24 @@ function closeQuickEnquiry(){
   document.body.classList.remove('qe-lock');
   if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
 }
+/* click a product photo -> its grades open below it (one product at a time) */
+document.querySelectorAll('.product-card').forEach(function(card){
+  var btn=card.querySelector('.product-main'),cta=card.querySelector('.card-cta');
+  btn.onclick=function(){
+    var wasOpen=card.classList.contains('open');
+    document.querySelectorAll('.product-card.open').forEach(function(c){
+      c.classList.remove('open');
+      c.querySelector('.product-main').setAttribute('aria-expanded','false');
+      c.querySelector('.card-cta').textContent='View grades ↓';
+    });
+    if(!wasOpen){
+      card.classList.add('open');
+      btn.setAttribute('aria-expanded','true');
+      cta.textContent='Hide grades ↑';
+      setTimeout(function(){card.scrollIntoView({behavior:'smooth',block:'start'})},30);
+    }
+  };
+});
 document.querySelectorAll('[data-enquiry]').forEach(function(el){
   el.onclick=function(){openQuickEnquiry(el.getAttribute('data-enquiry'))};
 });
